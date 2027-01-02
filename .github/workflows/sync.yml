@@ -3,6 +3,10 @@ name: Sync upstream data
 on:
   schedule:
     - cron: '17 */6 * * *'
+  push:
+    paths:
+      - 'scripts/sync.js'
+      - '.github/workflows/sync.yml'
   workflow_dispatch:
 
 permissions:
@@ -18,7 +22,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Update data from upstream
+      - name: Merge current data from DowenAI
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/sync.js
       - name: Commit and push if changed
         run: |
@@ -31,3 +37,4 @@ jobs:
           git add data/movies.json
           git commit -m "chore: sync upstream movie data"
           git push
+
