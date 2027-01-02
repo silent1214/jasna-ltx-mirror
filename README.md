@@ -1,9 +1,8 @@
 # Jasna-LTX 资源库 (1:1 独立复刻与自动同步版)
 
-> 本副本补齐了上游仓库当前缺失的 `scripts/sync.js` 和 `.github/workflows/sync.yml`。
-> 定时任务每 6 小时检查一次上游 GitHub 仓库的 `data/movies.json`，只在数据变化时提交。
-> 同步速度取决于上游作者何时更新该文件；它不会独立抓取其他网站。
-> 发布到自己的 GitHub 仓库后，需在仓库的 Actions 页面启用工作流，并允许 GitHub Actions 写入仓库内容。
+> 本副本每 6 小时从 [DowenAI/jasna-ltx-site](https://github.com/DowenAI/jasna-ltx-site) 读取最新数据，按番号增量合并，保留本站已有记录和下载链接。
+> 同步使用 GitHub Actions 的仓库令牌访问 GitHub API；只有发现新番号时才提交并触发 Pages 部署。
+> 更新取决于数据源是否继续维护；新收录的条目可能暂时没有下载链接。
 
 本工程是针对 `Jasna-LTX 资源库` 的 1:1 完整技术复刻，具备**零维护、全自动定时同步、纯前端极速响应、暗黑设计系统与下载器直接联动**的能力。
 
@@ -23,7 +22,7 @@
    - 批量导出面板（一键复制全部链接、统计累计下载总容量）。
    - 直连 **Aria2 RPC**、**115 云下载**。
 4. **全自动云端同步（无需手动干预）**：
-   - 内置 `scripts/sync.js` 同步引擎，自动比对源头最新发布的 LTX 压制种子。
+   - 内置 `scripts/sync.js` 同步引擎，按番号合并新数据并保留原有记录。
    - 内置 `.github/workflows/sync.yml`，在 GitHub Actions 云端**每 6 小时自动巡检一次**，发现新资源自动入库并触发 Cloudflare 自动部署。
 
 ---
@@ -82,3 +81,4 @@ jasna-ltx/
 - 位于 `.github/workflows/sync.yml` 的 GitHub 定时机器人会在云端每 6 小时自动运行 `sync.js`。
 - 一旦检测到有新片发布，机器人会自动更新数据并提交到你的 GitHub。
 - Cloudflare 会在 10 秒内自动检测到 GitHub 变动，完成新资源的自动上线发布！
+
